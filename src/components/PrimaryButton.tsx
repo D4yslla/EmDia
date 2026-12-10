@@ -1,36 +1,49 @@
-import { Text, TouchableOpacity, StyleSheet } from 'react-native';
-import type { TouchableOpacityProps } from 'react-native';
+import React from 'react';
+import { TouchableOpacity, Text, StyleSheet, ViewStyle } from 'react-native';
+import { theme } from '../theme/theme';
 
-type Props = TouchableOpacityProps & {
-  title: string;
+interface PrimaryButtonProps {
+  label: string;
+  onPress: () => void;
   color?: string;
-};
+  textColor?: string;
+  icon?: React.ReactNode;
+  style?: ViewStyle;
+}
 
-export function PrimaryButton({ title, color = '#1F7F76', ...rest }: Props) {
+export function PrimaryButton({
+  label,
+  onPress,
+  color = theme.colors.greenPrimary,
+  textColor = theme.colors.white,
+  icon,
+  style,
+}: PrimaryButtonProps) {
   return (
     <TouchableOpacity
-      style={[styles.button, { backgroundColor: color }]}
+      style={[styles.button, { backgroundColor: color }, style]}
+      onPress={onPress}
       activeOpacity={0.8}
       accessibilityRole="button"
-      accessibilityLabel={title.replace('+', '').replace('✓', '').trim()}
-      {...rest}
+      accessibilityLabel={label}
     >
-      <Text style={styles.text}>{title}</Text>
+      {icon}
+      <Text style={[styles.label, { color: textColor }]}>{label}</Text>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   button: {
-    height: 38,
-    borderRadius: 10,
+    minHeight: 48,
+    borderRadius: theme.radius.md,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    flexDirection: 'row',
+    gap: 8,
+    paddingHorizontal: theme.spacing.md,
   },
-  text: {
-    color: '#FFFFFF',
-    fontSize: 13,
-    fontWeight: '600',
+  label: {
+    ...theme.typography.bodyStrong,
   },
 });
