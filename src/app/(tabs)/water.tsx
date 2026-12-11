@@ -36,24 +36,7 @@ export default function WaterScreen() {
               <Text style={styles.goalText}>
                 de {waterGoal.toLocaleString('pt-BR')} ml
               </Text>
-            <Text style={styles.percentText}>{percent}% da meta</Text>
-            
-              <View style={{
-              width: '100%',
-              height: 12,
-              backgroundColor: '#D5E5F3',
-              borderRadius: 10,
-              marginTop: 12,
-              overflow: 'hidden',
-}}>
-  <View style={{
-    width: `${Math.min(percent, 100)}%`,
-    height: '100%',
-    backgroundColor: '#2B74C4',
-    borderRadius: 10,
-  }} />
-</View>
-
+              <Text style={styles.percentText}>{percent}% da meta</Text>
             </View>
 
             <Text style={styles.sectionTitle}>Registrar água</Text>
